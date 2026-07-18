@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ByteCore | Componentes y Accesorios</title>
+
+<!-- Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-950 text-slate-100">
+
+<!-- ===== NAVBAR ===== -->
+<header class="fixed top-0 left-0 w-full z-50 bg-slate-950/90 backdrop-blur border-b border-slate-800">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between h-16">
+
+    <!-- Logo -->
+    <a href="#inicio" class="flex items-center gap-2">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="6" y="6" width="12" height="12" rx="2" stroke="#22D3EE" stroke-width="1.6"/>
+        <rect x="9.5" y="9.5" width="5" height="5" rx="1" fill="#22D3EE"/>
+        <path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3" stroke="#22D3EE" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span class="font-display font-bold text-lg tracking-tight text-white">Byte<span class="text-cyan-400">Core</span></span>
+    </a>
+
+    <!-- Desktop links -->
+    <nav class="hidden md:flex items-center gap-8 font-display text-sm font-medium">
+      <a href="#inicio" class="nav-link">Inicio</a>
+      <a href="#nosotros" class="nav-link">Nosotros</a>
+      <a href="#catalogo" class="nav-link">Catálogo</a>
+      <a href="#testimonios" class="nav-link">Testimonios</a>
+      <a href="#contacto" class="nav-link">Contacto</a>
+    </nav>
+
+    <div class="hidden md:flex items-center gap-3">
+      <button id="themeToggle" type="button" aria-label="Cambiar tema" class="icon-btn">
+        <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2.5 12h2M19.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" class="hidden"><path d="M20 14.5A8.5 8.5 0 019.5 4 8.5 8.5 0 1020 14.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </button>
+
+      <button id="cartToggle" type="button" aria-label="Ver carrito" class="icon-btn">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M3 4h2l2.4 12.2a2 2 0 002 1.8h7.6a2 2 0 002-1.7L20 8H6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.4" fill="currentColor"/><circle cx="17" cy="20" r="1.4" fill="currentColor"/></svg>
+        <span id="cartCount" class="cart-badge hidden">0</span>
+      </button>
+
+      <a href="#contacto" class="bg-cyan-400 hover:bg-cyan-300 transition text-slate-950 font-display font-semibold text-sm px-5 py-2 rounded-md">
+        Cotizar ahora
+      </a>
+    </div>
+
+    <!-- Icons + hamburger (mobile) -->
+    <div class="flex md:hidden items-center gap-1.5">
+      <button id="themeToggleMobile" type="button" aria-label="Cambiar tema" class="icon-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="icon-sun-m"><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2.5 12h2M19.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="icon-moon-m hidden"><path d="M20 14.5A8.5 8.5 0 019.5 4 8.5 8.5 0 1020 14.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="cartToggleMobile" type="button" aria-label="Ver carrito" class="icon-btn">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M3 4h2l2.4 12.2a2 2 0 002 1.8h7.6a2 2 0 002-1.7L20 8H6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.4" fill="currentColor"/><circle cx="17" cy="20" r="1.4" fill="currentColor"/></svg>
+        <span id="cartCountMobile" class="cart-badge hidden">0</span>
+      </button>
+      <button id="menuBtn" type="button" aria-label="Abrir menú" class="flex flex-col justify-center items-center w-10 h-10 gap-1.5">
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <nav id="mobileMenu" class="md:hidden hidden flex-col bg-slate-950 border-t border-slate-800 px-5 py-4 gap-1 font-display text-sm font-medium">
+    <a href="#inicio" class="mobile-link">Inicio</a>
+    <a href="#nosotros" class="mobile-link">Nosotros</a>
+    <a href="#catalogo" class="mobile-link">Catálogo</a>
+    <a href="#testimonios" class="mobile-link">Testimonios</a>
+    <a href="#contacto" class="mobile-link">Contacto</a>
+    <a href="#contacto" class="mt-2 bg-cyan-400 text-slate-950 text-center font-semibold px-5 py-2.5 rounded-md">Cotizar ahora</a>
+  </nav>
+</header>
+
+<!-- ===== CARRITO (drawer) ===== -->
+<div id="cartOverlay" class="cart-overlay hidden"></div>
+<aside id="cartDrawer" class="cart-drawer" aria-label="Carrito de compras">
+  <div class="cart-header">
+    <h3 class="font-display font-bold text-lg">Tu carrito</h3>
+    <button id="closeCart" type="button" aria-label="Cerrar carrito" class="cart-close">&times;</button>
+  </div>
+
+  <div id="cartItems" class="cart-body">
+    <p id="cartEmptyMsg" class="cart-empty">Tu carrito está vacío.<br>¡Agrega algún producto del catálogo!</p>
+  </div>
+
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span class="font-display font-semibold">Total</span>
+      <span id="cartTotal" class="font-display font-bold text-cyan-400 text-lg">S/ 0</span>
+    </div>
+    <button id="checkoutBtn" type="button" class="checkout-btn">
+      comprar
+    </button>
+  </div>
+</aside>
+
+<!-- ===== MODAL DE PAGO  ===== -->
+<div id="paymentOverlay" class="payment-overlay hidden"></div>
+<div id="paymentModal" class="payment-modal hidden" role="dialog" aria-modal="true" aria-label="Pago simulado">
+  <div class="payment-card">
+    <div class="payment-header">
+      <h3 class="font-display font-bold text-lg">Pagar pedido</h3>
+      <button id="closePayment" type="button" aria-label="Cerrar pago" class="cart-close">&times;</button>
+    </div>
+
+    <div class="payment-summary">
+      <span class="text-sm">Total a pagar</span>
+      <span id="paymentTotal" class="font-display font-bold text-cyan-400 text-lg">S/ 0</span>
+    </div>
+
+    <div class="payment-tabs">
+      <button type="button" id="tabCard" class="payment-tab active">💳 Tarjeta</button>
+      <button type="button" id="tabYape" class="payment-tab">📱 Yape</button>
+    </div>
+
+    <!-- Formulario: Tarjeta -->
+    <form id="cardForm" class="payment-form" novalidate>
+      <div>
+        <label class="payment-label">Número de tarjeta</label>
+        <input type="text" id="cardNumber" class="form-input" inputmode="numeric" autocomplete="off" maxlength="19" placeholder="0000 0000 0000 0000">
+        <p class="payment-error" id="cardNumberError"></p>
+      </div>
+      <div>
+        <label class="payment-label">Nombre del titular</label>
+        <input type="text" id="cardName" class="form-input" autocomplete="off" placeholder="Como aparece en la tarjeta">
+        <p class="payment-error" id="cardNameError"></p>
+      </div>
+      <div class="payment-row">
+        <div>
+          <label class="payment-label">Vencimiento</label>
+          <input type="text" id="cardExpiry" class="form-input" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="MM/AA">
+          <p class="payment-error" id="cardExpiryError"></p>
+        </div>
+        <div>
+          <label class="payment-label">CVV</label>
+          <input type="text" id="cardCvv" class="form-input" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="123">
+          <p class="payment-error" id="cardCvvError"></p>
+        </div>
+      </div>
+      <button type="submit" class="checkout-btn">Pagar con tarjeta</button>
+    </form>
+
+    <!-- Formulario: Yape -->
+    <form id="yapeForm" class="payment-form hidden" novalidate>
+      <div>
+        <label class="payment-label">Número de celular (Yape)</label>
+        <input type="text" id="yapePhone" class="form-input" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="9XXXXXXXX">
+        <p class="payment-error" id="yapePhoneError"></p>
+      </div>
+      <div>
+        <label class="payment-label">Código de aprobación</label>
+        <input type="text" id="yapeCode" class="form-input" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="6 dígitos">
+        <p class="payment-error" id="yapeCodeError"></p>
+      </div>
+      <button type="submit" class="checkout-btn">Pagar con Yape</button>
+    </form>
+
+    <p class="payment-disclaimer"> Gracias .</p>
+  </div>
+</div>
+
+<!-- Toast de confirmación -->
+<div id="toast" class="toast hidden"></div>
+
+<!-- ===== HERO / INICIO ===== -->
+<section id="inicio" class="relative pt-32 pb-20 px-5 sm:px-8 circuit-bg overflow-hidden">
+  <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+
+    <div>
+      <span class="inline-block text-cyan-400 font-display text-xs tracking-[0.2em] uppercase mb-4 border border-cyan-400/40 rounded-full px-3 py-1">Repuestos y accesorios PC</span>
+      <h1 class="font-display font-bold text-4xl sm:text-5xl leading-tight text-white mb-5">
+        Potencia tu equipo, <span class="text-cyan-400">byte</span> por byte.
+      </h1>
+      <p class="text-slate-400 text-base sm:text-lg mb-8 max-w-md">
+        Memorias RAM, mouse y unidades USB originales, con garantía y despacho a todo el país. Componentes confiables para gamers, oficinas y estudiantes.
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <a href="#catalogo" class="bg-cyan-400 hover:bg-cyan-300 transition text-slate-950 font-display font-semibold px-6 py-3 rounded-md">Ver catálogo</a>
+        <a href="#contacto" class="border border-slate-700 hover:border-cyan-400 transition text-slate-100 font-display font-semibold px-6 py-3 rounded-md">Contáctanos</a>
+      </div>
+
+      <div class="flex gap-8 mt-10">
+        <div>
+          <p class="font-display font-bold text-2xl text-white">+500</p>
+          <p class="text-slate-500 text-xs uppercase tracking-wide">Productos vendidos</p>
+        </div>
+        <div>
+          <p class="font-display font-bold text-2xl text-white">12 meses</p>
+          <p class="text-slate-500 text-xs uppercase tracking-wide">De garantía</p>
+        </div>
+        <div>
+          <p class="font-display font-bold text-2xl text-white">24h</p>
+          <p class="text-slate-500 text-xs uppercase tracking-wide">Despacho rápido</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product showcase -->
+    <div class="relative flex justify-center items-center">
+      <div class="absolute w-64 h-64 bg-cyan-400/20 blur-3xl rounded-full"></div>
+
+      <div class="relative grid grid-cols-2 gap-5 z-10">
+        <div class="hero-card col-span-2">
+          <svg viewBox="0 0 120 60" class="w-full h-24 mx-auto"><use href="#icon-ram"/></svg>
+          <p class="text-center font-display font-semibold mt-2 text-sm">RAM DDR4 16GB</p>
+        </div>
+        <div class="hero-card">
+          <svg viewBox="0 0 60 60" class="w-16 h-16 mx-auto"><use href="#icon-usb"/></svg>
+          <p class="text-center font-display font-semibold mt-2 text-sm">USB 3.0</p>
+        </div>
+        <div class="hero-card">
+          <svg viewBox="0 0 60 70" class="w-14 h-16 mx-auto"><use href="#icon-mouse"/></svg>
+          <p class="text-center font-display font-semibold mt-2 text-sm">Mouse Gamer</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Reusable SVG icon defs -->
+<svg width="0" height="0" class="absolute">
+  <defs>
+    <g id="icon-ram">
+      <rect x="5" y="15" width="110" height="30" rx="3" fill="#0F172A" stroke="#22D3EE" stroke-width="2"/>
+      <rect x="15" y="45" width="6" height="8" fill="#22D3EE"/>
+      <rect x="28" y="45" width="6" height="8" fill="#22D3EE"/>
+      <rect x="41" y="45" width="6" height="8" fill="#22D3EE"/>
+      <rect x="54" y="45" width="6" height="8" fill="#22D3EE"/>
+      <rect x="67" y="45" width="6" height="8" fill="#22D3EE"/>
+      <rect x="80" y="45" width="6" height="8" fill="#22D3EE"/>
+      <rect x="93" y="45" width="6" height="8" fill="#22D3EE"/>
+      <rect x="15" y="22" width="20" height="10" fill="#22D3EE" opacity="0.5"/>
+    </g>
+    <g id="icon-usb">
+      <rect x="15" y="5" width="30" height="40" rx="4" fill="#0F172A" stroke="#22D3EE" stroke-width="2"/>
+      <rect x="24" y="45" width="12" height="12" fill="#22D3EE"/>
+      <circle cx="30" cy="20" r="6" fill="none" stroke="#22D3EE" stroke-width="2"/>
+    </g>
+    <g id="icon-mouse">
+      <path d="M30 5 C45 5 50 20 50 35 C50 55 42 68 30 68 C18 68 10 55 10 35 C10 20 15 5 30 5 Z" fill="#0F172A" stroke="#22D3EE" stroke-width="2"/>
+      <line x1="30" y1="5" x2="30" y2="30" stroke="#22D3EE" stroke-width="2"/>
+      <line x1="10" y1="30" x2="50" y2="30" stroke="#22D3EE" stroke-width="1.4" opacity="0.6"/>
+    </g>
+  </defs>
+</svg>
+
+<!-- ===== NOSOTROS ===== -->
+<section id="nosotros" class="py-20 px-5 sm:px-8 bg-slate-900/40">
+  <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+    <div class="order-2 md:order-1">
+      <div class="grid grid-cols-2 gap-4">
+        <div class="feature-box">
+          <p class="font-display font-bold text-cyan-400 text-2xl mb-1">100%</p>
+          <p class="text-slate-400 text-sm">Productos originales</p>
+        </div>
+        <div class="feature-box mt-6">
+          <p class="font-display font-bold text-cyan-400 text-2xl mb-1">S/. justos</p>
+          <p class="text-slate-400 text-sm">Precios competitivos</p>
+        </div>
+        <div class="feature-box">
+          <p class="font-display font-bold text-cyan-400 text-2xl mb-1">Soporte</p>
+          <p class="text-slate-400 text-sm">Asesoría técnica gratuita</p>
+        </div>
+        <div class="feature-box mt-6">
+          <p class="font-display font-bold text-cyan-400 text-2xl mb-1">Envíos</p>
+          <p class="text-slate-400 text-sm">A todo el Perú</p>
+        </div>
+      </div>
+    </div>
+    <div class="order-1 md:order-2">
+      <span class="text-cyan-400 font-display text-xs tracking-[0.2em] uppercase">Nosotros</span>
+      <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-3 mb-5">Componentes de confianza para tu equipo</h2>
+      <p class="text-slate-400 mb-4">
+        En ByteCore seleccionamos cuidadosamente cada memoria RAM, unidad USB y mouse que vendemos. Trabajamos directo con proveedores certificados para asegurar calidad y durabilidad en cada componente.
+      </p>
+      <p class="text-slate-400">
+        Ya sea que necesites actualizar tu PC, reponer un periférico o equipar tu oficina, en ByteCore encuentras lo que buscas con la garantía y el respaldo que tu equipo merece.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CATÁLOGO ===== -->
+<section id="catalogo" class="py-20 px-5 sm:px-8">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-12">
+      <span class="text-cyan-400 font-display text-xs tracking-[0.2em] uppercase">Catálogo</span>
+      <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-3">Nuestros productos</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <div class="product-card" data-name="Kingston Fury 8GB DDR4" data-price="129">
+        <div class="product-thumb"><svg viewBox="0 0 120 60" class="w-24 h-16"><use href="#icon-ram"/></svg></div>
+        <p class="text-xs text-cyan-400 font-display uppercase tracking-wide mb-1">Memoria RAM</p>
+        <h3 class="font-display font-semibold text-white text-lg mb-1">Kingston Fury 8GB DDR4</h3>
+        <p class="text-slate-500 text-sm mb-4">3200MHz · Para gaming y multitarea</p>
+        <div class="flex items-center justify-between">
+          <span class="font-display font-bold text-white text-lg">S/ 129</span>
+          <button type="button" class="add-btn">Agregar</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-name="HyperX 16GB DDR4" data-price="239">
+        <div class="product-thumb"><svg viewBox="0 0 120 60" class="w-24 h-16"><use href="#icon-ram"/></svg></div>
+        <p class="text-xs text-cyan-400 font-display uppercase tracking-wide mb-1">Memoria RAM</p>
+        <h3 class="font-display font-semibold text-white text-lg mb-1">HyperX 16GB DDR4</h3>
+        <p class="text-slate-500 text-sm mb-4">3600MHz · Alto rendimiento</p>
+        <div class="flex items-center justify-between">
+          <span class="font-display font-bold text-white text-lg">S/ 239</span>
+          <button type="button" class="add-btn">Agregar</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-name="USB Kingston 32GB 3.0" data-price="39">
+        <div class="product-thumb"><svg viewBox="0 0 60 60" class="w-16 h-16"><use href="#icon-usb"/></svg></div>
+        <p class="text-xs text-cyan-400 font-display uppercase tracking-wide mb-1">Almacenamiento</p>
+        <h3 class="font-display font-semibold text-white text-lg mb-1">USB Kingston 32GB 3.0</h3>
+        <p class="text-slate-500 text-sm mb-4">Lectura veloz · Compacta</p>
+        <div class="flex items-center justify-between">
+          <span class="font-display font-bold text-white text-lg">S/ 39</span>
+          <button type="button" class="add-btn">Agregar</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-name="USB SanDisk 64GB 3.1" data-price="59">
+        <div class="product-thumb"><svg viewBox="0 0 60 60" class="w-16 h-16"><use href="#icon-usb"/></svg></div>
+        <p class="text-xs text-cyan-400 font-display uppercase tracking-wide mb-1">Almacenamiento</p>
+        <h3 class="font-display font-semibold text-white text-lg mb-1">USB SanDisk 64GB 3.1</h3>
+        <p class="text-slate-500 text-sm mb-4">Ultra rápida · Resistente</p>
+        <div class="flex items-center justify-between">
+          <span class="font-display font-bold text-white text-lg">S/ 59</span>
+          <button type="button" class="add-btn">Agregar</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-name="Mouse Logitech G203" data-price="89">
+        <div class="product-thumb"><svg viewBox="0 0 60 70" class="w-14 h-16"><use href="#icon-mouse"/></svg></div>
+        <p class="text-xs text-cyan-400 font-display uppercase tracking-wide mb-1">Periférico</p>
+        <h3 class="font-display font-semibold text-white text-lg mb-1">Mouse Logitech G203</h3>
+        <p class="text-slate-500 text-sm mb-4">Alámbrico · RGB gamer</p>
+        <div class="flex items-center justify-between">
+          <span class="font-display font-bold text-white text-lg">S/ 89</span>
+          <button type="button" class="add-btn">Agregar</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-name="Mouse Redragon Inalámbrico" data-price="69">
+        <div class="product-thumb"><svg viewBox="0 0 60 70" class="w-14 h-16"><use href="#icon-mouse"/></svg></div>
+        <p class="text-xs text-cyan-400 font-display uppercase tracking-wide mb-1">Periférico</p>
+        <h3 class="font-display font-semibold text-white text-lg mb-1">Mouse Redragon Inalámbrico</h3>
+        <p class="text-slate-500 text-sm mb-4">2.4GHz · Batería larga duración</p>
+        <div class="flex items-center justify-between">
+          <span class="font-display font-bold text-white text-lg">S/ 69</span>
+          <button type="button" class="add-btn">Agregar</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIOS ===== -->
+<section id="testimonios" class="py-20 px-5 sm:px-8 bg-slate-900/40">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-12">
+      <span class="text-cyan-400 font-display text-xs tracking-[0.2em] uppercase">Testimonios</span>
+      <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-3">Lo que dicen nuestros clientes</h2>
+    </div>
+
+    <div class="relative max-w-5xl mx-auto">
+      <div id="testimonialTrack" class="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-4 testimonial-track">
+
+        <div class="testimonial-card snap-center">
+          <div class="w-14 h-14 rounded-full bg-cyan-400/20 flex items-center justify-center font-display font-bold text-cyan-400 mx-auto mb-4">KM</div>
+          <p class="text-slate-300 text-sm text-center mb-4">"Compré una RAM y llegó al día siguiente, perfectamente empacada. Excelente atención."</p>
+          <p class="text-center font-display font-semibold text-white text-sm">Kylian Mbappé</p>
+        </div>
+
+        <div class="testimonial-card snap-center">
+          <div class="w-14 h-14 rounded-full bg-cyan-400/20 flex items-center justify-center font-display font-bold text-cyan-400 mx-auto mb-4">MO</div>
+          <p class="text-slate-300 text-sm text-center mb-4">"El mouse gamer superó mis expectativas, buen precio y responden."</p>
+          <p class="text-center font-display font-semibold text-white text-sm">Mikel Oyarzabal</p>
+        </div>
+
+        <div class="testimonial-card snap-center">
+          <div class="w-14 h-14 rounded-full bg-cyan-400/20 flex items-center justify-center font-display font-bold text-cyan-400 mx-auto mb-4">JK</div>
+          <p class="text-slate-300 text-sm text-center mb-4">"Las USB son originales y de buena velocidad. Ya es mi tienda de confianza para componentes."</p>
+          <p class="text-center font-display font-semibold text-white text-sm">Joshua Kimmich</p>
+        </div>
+
+        <div class="testimonial-card snap-center">
+          <div class="w-14 h-14 rounded-full bg-cyan-400/20 flex items-center justify-center font-display font-bold text-cyan-400 mx-auto mb-4">MG</div>
+          <p class="text-slate-300 text-sm text-center mb-4">"Muy buenos precios "</p>
+          <p class="text-center font-display font-semibold text-white text-sm">Mario Götze</p>
+        </div>
+
+
+      </div>
+
+      <button id="prevBtn" type="button" class="carousel-btn left-0 -translate-x-4" aria-label="Anterior">&#8592;</button>
+      <button id="nextBtn" type="button" class="carousel-btn right-0 translate-x-4" aria-label="Siguiente">&#8594;</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACTO ===== -->
+<section id="contacto" class="py-20 px-5 sm:px-8">
+  <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12">
+
+    <div>
+      <span class="text-cyan-400 font-display text-xs tracking-[0.2em] uppercase">Contáctanos</span>
+      <h2 class="font-display font-bold text-3xl text-white mt-3 mb-4">¿Tienes preguntas o sugerencias?</h2>
+      <p class="text-slate-400 mb-8">Estamos aquí para ayudarte a elegir el componente correcto para tu equipo.</p>
+
+      <div class="flex items-center gap-4 mb-6">
+        <div class="w-11 h-11 rounded-lg bg-cyan-400/10 flex items-center justify-center text-cyan-400">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path d="M3 8l9 6 9-6M4 5h16a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <p class="font-display font-semibold text-white text-sm">Correo</p>
+          <p class="text-slate-400 text-sm">ventas@bytecore.pe</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <div class="w-11 h-11 rounded-lg bg-cyan-400/10 flex items-center justify-center text-cyan-400">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path d="M20 15.5c-1.2 0-2.4-.2-3.5-.6a1 1 0 00-1 .2l-1.6 1.6a15 15 0 01-6.6-6.6l1.6-1.6a1 1 0 00.2-1A11 11 0 018.5 4a1 1 0 00-1-1H4a1 1 0 00-1 1c0 9.4 7.6 17 17 17a1 1 0 001-1v-3.5a1 1 0 00-1-1z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <p class="font-display font-semibold text-white text-sm">WhatsApp</p>
+          <p class="text-slate-400 text-sm">+51 987 654 321</p>
+        </div>
+      </div>
+    </div>
+
+    <form id="contactForm" class="bg-slate-900/60 border border-slate-800 rounded-xl p-6 sm:p-8 space-y-4">
+      <div>
+        <label class="block text-slate-400 text-xs font-display uppercase tracking-wide mb-1.5">Nombre</label>
+        <input type="text" required placeholder="Ingresa tu nombre" class="form-input">
+      </div>
+      <div>
+        <label class="block text-slate-400 text-xs font-display uppercase tracking-wide mb-1.5">Correo</label>
+        <input type="email" required placeholder="Ingresa tu correo" class="form-input">
+      </div>
+      <div>
+        <label class="block text-slate-400 text-xs font-display uppercase tracking-wide mb-1.5">Mensaje</label>
+        <textarea rows="3" placeholder="¿En qué te ayudamos?" class="form-input resize-none"></textarea>
+      </div>
+      <button type="submit" class="w-full bg-cyan-400 hover:bg-cyan-300 transition text-slate-950 font-display font-semibold py-3 rounded-md">Enviar mensaje</button>
+    </form>
+
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="border-t border-slate-800 py-10 px-5 sm:px-8">
+  <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+    <p class="font-display font-bold text-white">Byte<span class="text-cyan-400">Core</span></p>
+    <p class="text-slate-500 text-sm">© 2026 ByteCore. Todos los derechos reservados.</p>
+    <div class="flex gap-4 text-slate-400">
+      <a href="#" class="hover:text-cyan-400 transition" aria-label="Instagram">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+      </a>
+      <a href="#" class="hover:text-cyan-400 transition" aria-label="Facebook">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M14 9h3V6h-3c-1.7 0-3 1.3-3 3v2H9v3h2v6h3v-6h3l1-3h-4V9c0-.6.4-1 1-1z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
